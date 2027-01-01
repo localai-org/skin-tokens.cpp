@@ -13,11 +13,11 @@ void usage() {
               << "  skintokens-cli inspect MODEL_DIR [--device auto|cpu|vulkan]\n"
               << "  skintokens-cli rig MODEL_DIR MESH.{glb,t2mesh} OUTPUT.glb"
                  " [--device auto|cpu|vulkan] [--postprocess]"
-                 " [--beams N] [--temperature F] [--max-tokens N]\n"
+                 " [--beams N] [--temperature F] [--max-tokens N] [--seed N]\n"
               << "  skintokens-cli skin MODEL_DIR MESH.{glb,t2mesh} SKELETON.glb OUTPUT.glb"
                  " [--device auto|cpu|vulkan] [--fit none|global|articulated]"
                  " [--retarget-soma-to-mixamo52]"
-                 " [--postprocess] [--beams N] [--temperature F] [--max-tokens N]\n"
+                 " [--postprocess] [--beams N] [--temperature F] [--max-tokens N] [--seed N]\n"
               << "  skintokens-cli glb-info FILE.glb\n"
               << "  skintokens-cli retarget-check SOMA30.glb [MIXAMO52.glb]\n"
               << "  skintokens-cli retarget-generated GENERATED.glb SOMA30.glb OUTPUT.glb"
@@ -29,7 +29,7 @@ void usage() {
                  " [--fit none|global|articulated]"
                  " [--target-rig soma30|mixamo52]"
                  " [--postprocess]"
-                 " [--beams N] [--temperature F] [--max-tokens N]\n";
+                 " [--beams N] [--temperature F] [--max-tokens N] [--seed N]\n";
 }
 
 skintokens::device_kind parse_device(std::string_view value) {
@@ -215,6 +215,7 @@ int main(int argc, char ** argv) {
         else if (std::string_view{argv[i]} == "--beams") generation.beams = static_cast<std::uint32_t>(std::stoul(argv[++i]));
         else if (std::string_view{argv[i]} == "--temperature") generation.temperature = std::stof(argv[++i]);
         else if (std::string_view{argv[i]} == "--max-tokens") generation.max_tokens = std::stoul(argv[++i]);
+        else if (std::string_view{argv[i]} == "--seed") generation.seed = std::stoull(argv[++i]);
     }
     if (argc > 3 && std::string_view{argv[argc - 1]} == "--geometric") generation.geometric_only = true;
     if (argc > 3 && std::string_view{argv[argc - 1]} == "--no-fit") fit = skintokens::skeleton_fit::none;

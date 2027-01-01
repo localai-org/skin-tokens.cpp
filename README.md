@@ -94,6 +94,10 @@ rigging model—results are strongest on shapes resembling its training
 distribution. `--postprocess` enables the upstream surface-locality heuristic;
 omit it to preserve the raw learned weights exactly.
 
+`--seed N` sets the seed of the sampler (the default is 0). The same seed gives
+the same file again on the same backend. Another seed can give another skeleton,
+which helps when a result bends in the wrong place.
+
 ## Generate skin weights for an existing skeleton
 
 Use `skin` when the armature already exists. A single rigged GLB can provide
